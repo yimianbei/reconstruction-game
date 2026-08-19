@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="一个通过顶点删除 Cards 重构原图的图论解谜小游戏。"
+    >
+    <title>图重构</title>
+    <link rel="stylesheet" href="./styles/main.css">
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="page-shell">
+        <p id="product-category" class="eyebrow">图论拼图</p>
+        <h1 id="product-title">图重构</h1>
+        <p id="product-tagline" class="subtitle">只看 Cards，还原隐藏的图。</p>
+      </div>
+    </header>
+
+    <main id="tutorial-screen" class="page-shell tutorial-screen">
+      <section
+        id="tutorial-panel"
+        class="tutorial-panel"
+        aria-labelledby="tutorial-scene-title"
+      >
+        <p id="tutorial-progress" class="tutorial-progress">教程第 1 步，共 5 步</p>
+        <h2 id="tutorial-scene-title" tabindex="-1">顶点</h2>
+
+        <div id="tutorial-visual" class="tutorial-visual"></div>
+
+        <div class="tutorial-copy">
+          <p id="tutorial-explanation">这是一个顶点。</p>
+          <p id="tutorial-secondary" hidden></p>
+        </div>
+
+        <div class="tutorial-actions">
+          <button id="tutorial-action" class="button button-primary" type="button">
+            下一步
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <main id="game-screen" class="page-shell game-screen" hidden>
+      <header class="game-header" aria-labelledby="puzzle-title">
+        <div class="game-header-inner">
+          <div
+            id="puzzle-summary"
+            class="puzzle-summary"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <p id="level-position" class="level-label">第 1 / 6 关</p>
+            <h2 id="puzzle-title" tabindex="-1">第一次重构</h2>
+            <p id="puzzle-note" class="teaching-note">
+              每张 Card 都来自同一个目标图，重复出现的卡片也要分别保留。
+            </p>
+          </div>
+
+          <nav
+            id="level-navigation"
+            class="level-navigation"
+            aria-label="关卡导航"
+          >
+            <button
+              id="previous-button"
+              class="button button-secondary navigation-button"
+              type="button"
+              disabled
+              aria-label="上一关"
+            >
+              ← 上一关
+            </button>
+            <button
+              id="next-button"
+              class="button button-secondary navigation-button"
+              type="button"
+              aria-label="下一关"
+            >
+              下一关 →
+            </button>
+          </nav>
+        </div>
+
+        <p id="interaction-instructions" class="game-instructions">
+          依次选择两个顶点来切换边，让你的图生成相同的 Cards。
+        </p>
+      </header>
+
+      <section
+        id="candidate-stage"
+        class="candidate-stage"
+        aria-labelledby="candidate-heading"
+      >
+        <div class="candidate-heading">
+          <p id="candidate-kicker" class="panel-kicker">你的重构</p>
+          <h2 id="candidate-heading">你的图</h2>
+          <p id="candidate-note" class="panel-note">
+            依次选择两个顶点，切换它们之间的边。
+          </p>
+        </div>
+
+        <div
+          id="candidate-graph"
+          class="candidate-graph"
+          aria-describedby="interaction-instructions"
+        ></div>
+
+        <div id="puzzle-controls" class="controls" aria-label="游戏操作">
+          <button
+            id="reset-button"
+            class="button button-secondary"
+            type="button"
+          >
+            重置
+          </button>
+          <button id="check-button" class="button button-primary" type="button">
+            检查
+          </button>
+        </div>
+
+        <p
+          id="game-status"
+          class="game-status status-editing"
+          role="status"
+          aria-live="polite"
+        >
+          依次选择两个顶点来添加或删除一条边，然后检查你的图。
+        </p>
+      </section>
+
+      <section class="cards-tray" aria-labelledby="deck-heading">
+        <div class="cards-tray-header">
+          <div>
+            <p id="deck-kicker" class="panel-kicker">线索</p>
+            <h2 id="deck-heading">Cards · 卡片组</h2>
+          </div>
+          <p id="deck-note" class="panel-note">共 3 张 Cards，每一张都算数。</p>
+        </div>
+        <div
+          id="target-deck"
+          class="deck-grid"
+          role="region"
+          aria-label="目标 Cards"
+          aria-describedby="deck-note"
+          tabindex="0"
+        ></div>
+      </section>
+    </main>
+  </body>
+</html>

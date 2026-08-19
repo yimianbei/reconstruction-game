@@ -16,16 +16,18 @@ The target graph itself is never needed for the win comparison except to create 
 
 ## 2. Scope
 
-### First release
+### v0.2 release
 
-- Curated puzzles whose target graphs have 3–5 vertices.
-- One puzzle at a time.
-- An SVG display of every card in the target deck.
-- An SVG editor for a candidate graph with the target's vertex count.
+- A Chinese-first public interface.
+- A five-scene onboarding tutorial covering vertex, edge, graph, Card, and reconstruction concepts.
+- Six curated puzzles whose target graphs have 3–5 vertices.
+- One puzzle at a time, with previous/next navigation.
+- A candidate-focused SVG editor with a secondary Cards tray containing every target-deck card.
 - Add or remove an edge by selecting/clicking a pair of vertices.
-- Clear/reset the candidate and check the proposed reconstruction.
-- Clear success and failure feedback.
-- A short explanation of the deck and the objective.
+- Reset the candidate and check the proposed reconstruction.
+- Clear textual success, mismatch, selection, and focus states.
+- Responsive desktop, tablet, and mobile layouts, including a horizontally scrollable Cards tray on narrow screens.
+- Short presentation-only animations with `prefers-reduced-motion` support.
 
 ### Engine limit
 
@@ -95,6 +97,14 @@ SVG coordinates, colors, DOM order, card order, and visible vertex positions nev
 
 ## 4. Game rules and interaction
 
+### 4.1 Onboarding
+
+The application opens with five scenes in this order: vertex, edge, graph, Card, and reconstruction. The first scene shows one vertex. The edge scene introduces the second vertex and requires the player to select two distinct vertices before continuing. The Card scene demonstrates valid vertex deletion. Completing the reconstruction scene with **开始重构** opens the first curated puzzle.
+
+The onboarding state and illustrative graphs are independent of curated puzzle data and normal game state.
+
+### 4.2 Puzzle play
+
 1. Loading a puzzle fixes `n` from the target graph.
 2. The game displays all `n` vertex-deleted cards without meaningful vertex labels.
 3. The candidate starts as the edgeless graph on `n` displayed vertices unless a puzzle explicitly supplies a documented initial candidate.
@@ -121,9 +131,10 @@ The project is a static site using plain HTML, CSS, and browser-native JavaScrip
 
 #### Puzzle data (`src/puzzles/`)
 
-- Stores curated targets as small declarative records: stable id, title/teaching note, vertex count, and normalized edge list.
+- Stores curated targets as small declarative records: stable id, internal review metadata, vertex count, and normalized edge list.
 - Does not store hand-authored deck signatures; decks are derived by the core to avoid duplicated mathematical truth.
 - Validates puzzle records when they are loaded.
+- Does not supply public puzzle titles or teaching notes; localized display copy is keyed separately under `src/ui/strings/`.
 
 #### Game/application state (`src/game/`)
 
@@ -131,16 +142,26 @@ The project is a static site using plain HTML, CSS, and browser-native JavaScrip
 - Calls the graph core to check a candidate.
 - Contains no SVG geometry or direct DOM queries.
 
+#### Onboarding (`src/onboarding/`)
+
+- Owns the pure tutorial scene state and transition rules.
+- Does not import curated puzzles, game state, DOM, CSS, or animation timing.
+- May be consumed by a tutorial UI that uses independent illustrative graphs.
+
 #### UI (`src/ui/`)
 
 - Renders graphs into SVG from graph data plus layout data.
 - Converts pointer/keyboard actions into game actions.
-- Renders deck cards, controls, instructions, and status.
+- Renders the candidate-focused gameplay stage, Cards tray, controls, instructions, and status.
 - Never implements its own isomorphism or deck comparison.
+- Renders the onboarding scenes separately from the shipped puzzle UI.
+- Owns localized public copy under `src/ui/strings/`.
+- Keeps edge, selection, Card-entry, and success animations presentation-only and disables them under `prefers-reduced-motion`.
 
 #### Entry point (`src/main.js`)
 
-- Locates required DOM roots, constructs the game/controller, and starts the initial puzzle.
+- Locates required DOM roots and composes the tutorial and game/controller.
+- Starts the initial puzzle only after the tutorial completes.
 
 ### 5.2 Dependency direction
 
@@ -189,21 +210,26 @@ Derived signatures need not be exposed to the UI. State changes occur through na
 - Draw edges before vertices so vertices remain legible.
 - Candidate vertices must be keyboard reachable, and edge controls must not depend solely on color.
 - Give every deck card an accessible name such as “Card 2 of 5”; do not expose temporary mathematical labels as clues.
-- The UI must remain usable at narrow viewport widths via wrapping deck cards and controls.
+- The candidate graph is the dominant normal-game surface; target Cards remain separately visible in a secondary tray.
+- The UI must remain usable at narrow viewport widths without page-level horizontal scrolling. The Cards tray may scroll horizontally while retaining one visible card per deck entry.
+- Animations never trigger or determine graph edits, checks, navigation, or tutorial progress.
+- All meaningful final states remain visible when reduced motion is requested.
 
-## 6. Proposed file structure
-
-Only `SPEC.md` and `AGENTS.md` are created during the specification phase. The remaining files are the proposed implementation layout:
+## 6. Current file structure
 
 ```text
 reconstruction-game/
 ├── AGENTS.md
+├── README.md
 ├── SPEC.md
 ├── index.html
+├── package.json
 ├── styles/
 │   └── main.css
 ├── src/
 │   ├── main.js
+│   ├── onboarding/
+│   │   └── tutorial.js
 │   ├── graph/
 │   │   ├── graph.js
 │   │   ├── canonical.js
@@ -216,17 +242,20 @@ reconstruction-game/
 │   └── ui/
 │       ├── layout.js
 │       ├── graph-svg.js
+│       ├── presentation.js
+│       ├── tutorial-view.js
+│       ├── strings/
+│       │   └── zh-CN.js
 │       └── view.js
 └── tests/
-    ├── test.html
-    ├── test-runner.js
-    └── graph/
-        ├── graph.test.js
-        ├── canonical.test.js
-        └── deck.test.js
+    ├── game/
+    ├── graph/
+    ├── onboarding/
+    ├── puzzles/
+    └── ui/
 ```
 
-The browser test page keeps the no-dependency/no-build promise. Pure test modules can later also be run in any ES-module-capable JavaScript test environment without changing production code.
+The automated suite uses Node's built-in test runner. Production remains a no-dependency, no-build static site.
 
 ## 7. Correctness and verification
 
@@ -262,13 +291,12 @@ For orders used by shipped puzzles, an optional exhaustive test may enumerate la
 - Missing DOM roots are startup errors, not silent no-ops.
 - A malformed puzzle must not enter playable state.
 
-## 10. Completion criteria for the later MVP
+## 10. v0.2 release criteria
 
-The MVP is complete when:
+The v0.2 release is complete when:
 
-- At least one curated puzzle at each order 3, 4, and 5 is playable.
+- Six curated puzzles across orders 3, 4, and 5 are playable after the five-scene onboarding.
 - The visible deck and candidate checks follow the exact rules above, including multiplicities.
 - Pure mathematical tests pass for supported boundary orders and representative isomorphism cases.
 - The entire game runs as static files in a modern browser using ES modules.
 - It has no external graph library, backend, database, framework, or required network call.
-

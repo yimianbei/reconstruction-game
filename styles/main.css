@@ -1,0 +1,898 @@
+:root {
+  color-scheme: light;
+  --background: #f4f1e8;
+  --surface: #fffdf7;
+  --surface-muted: #f1ede2;
+  --ink: #18222c;
+  --muted: #5d6871;
+  --line: #cfc8b8;
+  --accent: #235f75;
+  --accent-dark: #174757;
+  --accent-soft: #dcecf0;
+  --success: #24623f;
+  --success-soft: #e3f2e8;
+  --mismatch: #805414;
+  --mismatch-soft: #fbefda;
+  --focus: #7a3ff2;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-width: 280px;
+  margin: 0;
+  color: var(--ink);
+  background: var(--background);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+button,
+svg {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.site-header {
+  padding: 42px 0 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow,
+.level-label,
+.panel-kicker {
+  margin: 0 0 6px;
+  color: var(--accent-dark);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+h2 {
+  margin-bottom: 8px;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.subtitle {
+  max-width: 620px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.tutorial-screen {
+  padding: 36px 0 48px;
+}
+
+.tutorial-panel {
+  width: min(820px, 100%);
+  margin-inline: auto;
+  padding: clamp(22px, 4vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(24 34 44 / 6%);
+}
+
+.tutorial-progress {
+  margin-bottom: 7px;
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.tutorial-scene-title:focus,
+#tutorial-scene-title:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.tutorial-visual {
+  display: grid;
+  min-height: 330px;
+  margin-top: 22px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: #fbfaf5;
+  place-items: center;
+  overflow: hidden;
+}
+
+.tutorial-svg,
+.tutorial-example-svg {
+  display: block;
+  width: min(100%, 560px);
+  height: auto;
+}
+
+.tutorial-edge {
+  stroke: #51616b;
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.tutorial-vertex {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.tutorial-edge-created {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  animation: tutorial-edge-draw 220ms ease-out forwards;
+}
+
+.tutorial-vertex-interactive {
+  cursor: pointer;
+}
+
+.tutorial-vertex-interactive:not([aria-disabled="true"]):hover {
+  fill: var(--accent-soft);
+}
+
+.tutorial-vertex-interactive:focus,
+.tutorial-vertex-interactive:focus-visible {
+  outline: none;
+  stroke: var(--focus);
+  stroke-width: 6;
+}
+
+.tutorial-vertex-selected {
+  fill: var(--accent-soft);
+  stroke: var(--accent-dark);
+  stroke-width: 5;
+}
+
+.tutorial-selection-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-dasharray: 6 5;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.tutorial-copy {
+  max-width: 650px;
+  min-height: 72px;
+  margin: 22px auto 0;
+  text-align: center;
+}
+
+.tutorial-copy p {
+  margin-bottom: 6px;
+}
+
+.tutorial-copy p:last-child {
+  color: var(--muted);
+}
+
+.tutorial-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.tutorial-actions .button {
+  min-width: 150px;
+}
+
+.tutorial-deletion-demo {
+  display: grid;
+  width: min(100%, 600px);
+  place-items: stretch;
+}
+
+.tutorial-deletion-layer {
+  display: grid;
+  grid-area: 1 / 1;
+  min-width: 0;
+  margin: 0;
+  place-items: center;
+}
+
+.tutorial-deletion-layer figcaption,
+.tutorial-card figcaption {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.tutorial-delete-ring {
+  stroke: var(--accent-dark);
+  stroke-width: 3;
+}
+
+.tutorial-incident-edge {
+  stroke: var(--accent);
+  stroke-width: 6;
+}
+
+.tutorial-delete-vertex {
+  fill: var(--accent-soft);
+  stroke: var(--accent-dark);
+  stroke-width: 5;
+}
+
+.tutorial-deletion-after {
+  padding: 8px;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.tutorial-deletion-complete .tutorial-incident-edge {
+  animation: tutorial-element-disappear 220ms ease-in 120ms forwards;
+}
+
+.tutorial-deletion-complete .tutorial-delete-ring,
+.tutorial-deletion-complete .tutorial-delete-vertex {
+  animation: tutorial-element-disappear 190ms ease-in 380ms forwards;
+}
+
+.tutorial-deletion-complete .tutorial-deletion-before {
+  animation: tutorial-before-hide 50ms linear 650ms forwards;
+}
+
+.tutorial-deletion-complete .tutorial-deletion-after {
+  animation: tutorial-card-reveal 240ms ease-out 620ms forwards;
+}
+
+.tutorial-card-grid {
+  display: grid;
+  width: min(100%, 590px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tutorial-card {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-muted);
+  opacity: 0;
+  place-items: center;
+  transform: translateY(8px);
+  animation: tutorial-card-enter 200ms ease-out forwards;
+  animation-delay: calc(var(--tutorial-card-index) * 70ms);
+}
+
+@keyframes tutorial-edge-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes tutorial-element-disappear {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes tutorial-before-hide {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes tutorial-card-reveal {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tutorial-card-enter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.game-screen {
+  padding: 22px 0 48px;
+}
+
+.game-active .site-header {
+  padding: 14px 0 12px;
+  background: rgb(255 253 247 / 86%);
+}
+
+.game-active .site-header .eyebrow,
+.game-active .site-header .subtitle {
+  display: none;
+}
+
+.game-active .site-header h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.game-header {
+  padding: 12px 4px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.game-header-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.puzzle-summary {
+  max-width: 720px;
+}
+
+.puzzle-summary h2 {
+  margin-bottom: 5px;
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+}
+
+.teaching-note,
+.game-instructions {
+  color: var(--muted);
+}
+
+.teaching-note {
+  margin-bottom: 0;
+}
+
+.game-instructions {
+  max-width: 720px;
+  margin: 10px 0 0;
+  font-size: 0.88rem;
+}
+
+.level-navigation {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 10px;
+}
+
+.navigation-button {
+  min-width: 112px;
+  padding-inline: 14px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.button:disabled:hover {
+  border-color: var(--line);
+  background: var(--surface-muted);
+}
+
+.candidate-stage,
+.cards-tray {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(24 34 44 / 6%);
+}
+
+.candidate-stage {
+  position: relative;
+  margin-top: 22px;
+  padding: clamp(18px, 2.5vw, 28px);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.candidate-heading {
+  text-align: center;
+}
+
+.candidate-heading .panel-kicker {
+  display: none;
+}
+
+.candidate-heading h2 {
+  margin-bottom: 4px;
+  color: var(--accent-dark);
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+}
+
+.candidate-heading h2,
+.candidate-heading .panel-note,
+.cards-tray-header h2,
+.cards-tray-header .panel-note {
+  margin-bottom: 0;
+}
+
+.panel-note {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.candidate-graph {
+  display: grid;
+  width: min(100%, 780px);
+  min-height: clamp(420px, 43vw, 500px);
+  margin: 4px auto 0;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at center, rgb(220 236 240 / 42%), transparent 62%),
+    #fbfaf5;
+  place-items: center;
+}
+
+.candidate-graph .graph-svg {
+  max-width: 640px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.controls .button-primary {
+  min-width: 154px;
+}
+
+.game-status {
+  width: min(100%, 680px);
+  min-height: 52px;
+  margin: 16px auto 0;
+  padding: 12px 14px;
+  border-left: 5px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  font-weight: 650;
+}
+
+.status-success {
+  border-left-color: var(--success);
+  background: var(--success-soft);
+  animation: game-status-enter 180ms ease-out both;
+}
+
+.status-mismatch {
+  border-left-color: var(--mismatch);
+  background: var(--mismatch-soft);
+}
+
+.candidate-stage.is-success {
+  animation: candidate-success-emphasis 300ms ease-out;
+}
+
+.cards-tray {
+  margin-top: 24px;
+  padding: clamp(18px, 2.5vw, 24px);
+}
+
+.cards-tray-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cards-tray-header h2 {
+  font-size: 1.15rem;
+}
+
+.cards-tray-header .panel-kicker {
+  margin-bottom: 3px;
+}
+
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+  border-radius: 8px;
+}
+
+.deck-grid:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 5px;
+}
+
+.deck-card {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-muted);
+  place-items: center;
+}
+
+.deck-card-enter {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: game-card-enter 180ms ease-out forwards;
+  animation-delay: calc(var(--deck-card-index) * 40ms);
+}
+
+.deck-card figcaption {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.graph-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.graph-edge {
+  stroke: #51616b;
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.graph-edge-new {
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+  animation: game-edge-draw 180ms ease-out forwards;
+}
+
+.graph-vertex {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.deck-card .graph-vertex {
+  fill: #fbfaf5;
+  stroke-width: 2.5;
+}
+
+.deck-card .graph-svg {
+  max-width: 170px;
+}
+
+.graph-vertex-interactive {
+  cursor: pointer;
+}
+
+.graph-vertex-interactive:hover {
+  fill: var(--accent-soft);
+}
+
+.graph-vertex-interactive:focus,
+.graph-vertex-interactive:focus-visible {
+  outline: none;
+  stroke: var(--focus);
+  stroke-width: 6;
+}
+
+.graph-vertex-selected {
+  fill: var(--accent-soft);
+  stroke: var(--accent-dark);
+  stroke-width: 5;
+}
+
+.selection-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-dasharray: 5 5;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.selection-ring-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: game-selection-pulse 180ms ease-out;
+}
+
+.button {
+  min-width: 94px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.button-primary {
+  color: white;
+  background: var(--accent);
+}
+
+.button-primary:hover {
+  background: var(--accent-dark);
+}
+
+.button-secondary {
+  color: var(--ink);
+  border-color: var(--line);
+  background: var(--surface-muted);
+}
+
+.button-secondary:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@keyframes game-edge-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes game-selection-pulse {
+  from {
+    opacity: 0.3;
+    transform: scale(0.82);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes game-card-enter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes game-status-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes candidate-success-emphasis {
+  45% {
+    border-color: var(--success);
+    box-shadow:
+      0 8px 24px rgb(24 34 44 / 6%),
+      0 0 0 5px rgb(36 98 63 / 13%);
+  }
+}
+
+@media (max-width: 899px) {
+  .game-header-inner {
+    gap: 16px;
+  }
+
+  .candidate-graph {
+    min-height: clamp(400px, 58vw, 470px);
+  }
+
+  .deck-grid {
+    display: flex;
+    padding: 2px 24px 12px 2px;
+    background: linear-gradient(to right, transparent 94%, var(--accent-soft));
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline proximity;
+    scrollbar-color: var(--accent) var(--surface-muted);
+  }
+
+  .deck-card {
+    flex: 0 0 158px;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 599px) {
+  .page-shell {
+    width: min(100% - 24px, 1120px);
+  }
+
+  .site-header {
+    padding: 30px 0 24px;
+  }
+
+  .tutorial-screen {
+    padding-top: 28px;
+  }
+
+  .tutorial-panel {
+    padding: 18px;
+  }
+
+  .tutorial-visual {
+    min-height: 270px;
+  }
+
+  .tutorial-card-grid {
+    gap: 8px;
+  }
+
+  .tutorial-card {
+    padding-inline: 5px;
+  }
+
+  .game-active .site-header {
+    padding: 11px 0 10px;
+  }
+
+  .game-active .site-header h1 {
+    font-size: 1.25rem;
+  }
+
+  .game-screen {
+    padding-top: 14px;
+  }
+
+  .game-header {
+    padding: 8px 2px 16px;
+  }
+
+  .game-header-inner {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .puzzle-summary h2 {
+    font-size: 1.35rem;
+  }
+
+  .teaching-note {
+    font-size: 0.92rem;
+  }
+
+  .level-navigation {
+    width: 100%;
+  }
+
+  .navigation-button {
+    flex: 1;
+  }
+
+  .candidate-stage {
+    margin-top: 16px;
+    padding: 14px 10px 16px;
+  }
+
+  .candidate-graph {
+    min-height: clamp(320px, 48dvh, 430px);
+    margin-top: 2px;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: min(100%, 420px);
+    margin-inline: auto;
+  }
+
+  .controls .button-primary {
+    order: -1;
+  }
+
+  .controls .button {
+    width: 100%;
+  }
+
+  .game-status {
+    margin-top: 14px;
+    font-size: 0.92rem;
+  }
+
+  .cards-tray {
+    margin-top: 18px;
+    padding: 16px 12px;
+  }
+
+  .cards-tray-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .deck-grid {
+    margin-top: 14px;
+  }
+
+  .deck-card {
+    flex-basis: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .tutorial-edge-created,
+  .tutorial-card,
+  .tutorial-deletion-complete .tutorial-incident-edge,
+  .tutorial-deletion-complete .tutorial-delete-ring,
+  .tutorial-deletion-complete .tutorial-delete-vertex,
+  .tutorial-deletion-complete .tutorial-deletion-before,
+  .tutorial-deletion-complete .tutorial-deletion-after {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .tutorial-edge-created {
+    stroke-dashoffset: 0;
+  }
+
+  .graph-edge-new,
+  .selection-ring-pulse,
+  .deck-card-enter,
+  .status-success,
+  .candidate-stage.is-success {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .graph-edge-new {
+    stroke-dashoffset: 0;
+  }
+
+  .tutorial-deletion-complete {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .tutorial-deletion-complete .tutorial-deletion-layer {
+    grid-area: auto;
+  }
+}
